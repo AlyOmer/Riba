@@ -1,0 +1,15 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Logo Icon Background -->
+  <rect x="0" y="10" width="40" height="40" rx="8" fill="#FF5722"/>
+  
+  <!-- Letter M -->
+  <text x="20" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">M</text>
+  
+  <!-- Company Name (Dark Mode) -->
+  <text x="50" y="28" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">
+    MUNDO DEL
+  </text>
+  <text x="50" y="45" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FF5722">
+    IRIS
+  </text>
+</svg>
