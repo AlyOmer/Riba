@@ -1,7 +1,6 @@
 import { useRef, useEffect } from "react";
-import { ArrowRight, Mail, Instagram } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { MagneticButton } from "./MagneticButton";
+import { ArrowRight, Mail, Instagram, MapPin, Clock, Phone, Send, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 import { TextReveal } from "./TextReveal";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,34 +14,54 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const contactMethods = [
+  {
+    icon: WhatsAppIcon,
+    label: "WhatsApp",
+    value: "+34 614 311 194",
+    description: "Instant messaging support",
+    href: "https://wa.me/34614311194",
+    color: "#25D366",
+    gradient: "from-green-500/20 to-emerald-500/20"
+  },
+  {
+    icon: WhatsAppIcon,
+    label: "WhatsApp 2",
+    value: "+34 617 042 526",
+    description: "Alternative contact line",
+    href: "https://wa.me/34617042526",
+    color: "#25D366",
+    gradient: "from-green-500/20 to-teal-500/20"
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "talha@mundodeliris.es",
+    description: "Business inquiries",
+    href: "mailto:talha@mundodeliris.es",
+    color: "#EA4335",
+    gradient: "from-red-500/20 to-orange-500/20"
+  },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    value: "@mundo_del_iris_",
+    description: "Follow our updates",
+    href: "https://instagram.com/mundo_del_iris_",
+    color: "#E4405F",
+    gradient: "from-pink-500/20 to-purple-500/20"
+  },
+];
+
+const quickInfo = [
+  { icon: Clock, label: "Hours", value: "Mon - Sat: 9AM - 8PM" },
+  { icon: Phone, label: "Response", value: "Within 2 hours" },
+];
+
 export const CTASection = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const leftContentRef = useRef<HTMLDivElement>(null);
   const rightContentRef = useRef<HTMLDivElement>(null);
-
-  const contactInfo = [
-    {
-      icon: WhatsAppIcon,
-      label: "WhatsApp",
-      value: "+34 614 311 194",
-      href: "https://wa.me/34614311194",
-      color: "#25D366"
-    },
-    {
-      icon: Mail,
-      label: "Email",
-      value: "mundodeliris1@gmail.com",
-      href: "mailto:mundodeliris1@gmail.com",
-      color: "#EA4335"
-    },
-    {
-      icon: Instagram,
-      label: "Instagram",
-      value: "@mundo_del_iris_",
-      href: "https://instagram.com/mundo_del_iris_",
-      color: "#E4405F"
-    },
-  ];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -62,15 +81,33 @@ export const CTASection = () => {
         }
       );
 
+      // Quick Info Animation
+      gsap.fromTo(
+        ".quick-info-item",
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".quick-info",
+            start: "top 85%",
+          }
+        }
+      );
+
       // Right Content (Cards) Stagger Animation
       gsap.fromTo(
         ".contact-card",
-        { opacity: 0, x: 50 },
+        { opacity: 0, x: 50, rotateY: -10 },
         {
           opacity: 1,
           x: 0,
+          rotateY: 0,
           duration: 0.8,
-          stagger: 0.2,
+          stagger: 0.15,
           ease: "back.out(1.2)",
           scrollTrigger: {
             trigger: rightContentRef.current,
@@ -86,82 +123,130 @@ export const CTASection = () => {
   return (
     <section id="contact" ref={containerRef} className="py-24 md:py-32 relative overflow-hidden">
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/50 to-background" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-primary/10 rounded-full blur-[100px]" />
+      </div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Left - CTA Content */}
-          <div ref={leftContentRef}>
-            <span className="inline-block px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wider border border-primary/20 mb-6">
-              GET IN TOUCH
-            </span>
+          <div ref={leftContentRef} className="lg:sticky lg:top-32">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wider border border-primary/20 mb-6"
+            >
+              <Sparkles className="w-4 h-4" />
+              LET'S CONNECT
+            </motion.div>
+
             <TextReveal>
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-                Ready to Start
-                <span className="text-gradient"> Your Project?</span>
+                Ready to Scale
+                <span className="text-gradient block">Your Business?</span>
               </h2>
             </TextReveal>
-            <p className="text-muted-foreground text-lg mb-8 font-body leading-relaxed">
-              Partner with us for all your B2B electronics needs. Our team is ready
-              to help you scale your business with premium technology solutions.
+
+            <p className="text-muted-foreground text-lg mb-8 font-body leading-relaxed max-w-lg">
+              Partner with Mundo Del Iris for premium B2B electronics distribution.
+              Our multilingual team is available around the clock to support your growth.
             </p>
 
-            <div className="flex flex-wrap gap-4">
-              <MagneticButton strength={0.2}>
-                <Button
-                  variant="hero"
-                  size="xl"
-                  className="group"
-                  onClick={() => window.open("https://wa.me/34614311194", "_blank")}
+            {/* Quick Info */}
+            <div className="quick-info grid grid-cols-3 gap-4 mb-10">
+              {quickInfo.map((info, index) => (
+                <div
+                  key={index}
+                  className="quick-info-item text-center p-4 rounded-xl bg-card/50 border border-border/30"
                 >
-                  Contact Us
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </MagneticButton>
-              <MagneticButton strength={0.2}>
-                <Button variant="hero-outline" size="xl">
-                  View Catalog
-                </Button>
-              </MagneticButton>
+                  <info.icon className="w-5 h-5 text-primary mx-auto mb-2" />
+                  <p className="text-xs text-muted-foreground mb-1">{info.label}</p>
+                  <p className="text-sm font-medium text-foreground">{info.value}</p>
+                </div>
+              ))}
             </div>
+
+            {/* Main CTA Button */}
+            <motion.a
+              href="https://wa.me/34614311194"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-semibold text-lg shadow-xl shadow-primary/30 hover:shadow-2xl hover:shadow-primary/40 transition-all duration-300 group"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Send className="w-5 h-5" />
+              Start a Conversation
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </motion.a>
           </div>
 
           {/* Right - Contact Cards */}
           <div ref={rightContentRef} className="space-y-4">
-            {contactInfo.map((item, index) => (
-              <a
+            <p className="text-muted-foreground text-sm uppercase tracking-wider mb-6">
+              Choose your preferred contact method
+            </p>
+
+            {contactMethods.map((item, index) => (
+              <motion.a
                 key={item.label}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="contact-card block p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/30 transition-all duration-300 group cursor-pointer"
-                onMouseEnter={(e) => {
-                  gsap.to(e.currentTarget, { x: 10, scale: 1.02, duration: 0.3, ease: "power2.out" });
-                  gsap.to(e.currentTarget.querySelector('.icon-container'), { scale: 1.1, duration: 0.3 });
-                }}
-                onMouseLeave={(e) => {
-                  gsap.to(e.currentTarget, { x: 0, scale: 1, duration: 0.3, ease: "power2.out" });
-                  gsap.to(e.currentTarget.querySelector('.icon-container'), { scale: 1, duration: 0.3 });
-                }}
+                className="contact-card block p-6 rounded-2xl bg-gradient-to-r from-card to-card/80 border border-border/50 hover:border-primary/50 transition-all duration-300 group cursor-pointer relative overflow-hidden"
+                whileHover={{ x: 10, scale: 1.02 }}
               >
-                <div className="flex items-center gap-4">
-                  <div
-                    className="icon-container w-12 h-12 rounded-xl flex items-center justify-center transition-transform"
-                    style={{ backgroundColor: `${item.color}15` }}
-                  >
-                    <item.icon
-                      className="w-6 h-6"
-                      style={{ color: item.color }}
-                    />
+                {/* Gradient Background on Hover */}
+                <div className={`absolute inset-0 bg-gradient-to-r ${item.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
+
+                <div className="relative flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div
+                      className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+                      style={{ backgroundColor: `${item.color}20` }}
+                    >
+                      <item.icon
+                        className="w-7 h-7"
+                        style={{ color: item.color }}
+                      />
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground text-sm font-body">{item.label}</p>
+                      <p className="text-foreground font-semibold text-lg font-body group-hover:text-primary transition-colors">
+                        {item.value}
+                      </p>
+                      <p className="text-muted-foreground text-xs mt-0.5">{item.description}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-muted-foreground text-sm font-body">{item.label}</p>
-                    <p className="text-foreground font-medium font-body group-hover:text-primary transition-colors">{item.value}</p>
-                  </div>
+
+                  <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                 </div>
-              </a>
+              </motion.a>
             ))}
+
+            {/* Trust Indicators */}
+            <div className="pt-8 border-t border-border/30 mt-8">
+              <div className="flex items-center gap-6 justify-center">
+                <div className="text-center">
+                  <p className="text-3xl font-display font-bold text-primary">24/7</p>
+                  <p className="text-xs text-muted-foreground">Support Available</p>
+                </div>
+                <div className="w-px h-12 bg-border/50" />
+                <div className="text-center">
+                  <p className="text-3xl font-display font-bold text-primary">2hr</p>
+                  <p className="text-xs text-muted-foreground">Avg Response</p>
+                </div>
+                <div className="w-px h-12 bg-border/50" />
+                <div className="text-center">
+                  <p className="text-3xl font-display font-bold text-primary">99%</p>
+                  <p className="text-xs text-muted-foreground">Satisfaction</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

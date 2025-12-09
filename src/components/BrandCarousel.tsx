@@ -1,309 +1,264 @@
 import { motion } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Smartphone, Watch, Laptop, Headphones, ChevronRight, Sparkles } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const brands = [
+// Mobile phones data using local PNG images
+const mobilePhones = [
+  { name: "Google Pixel 9 Pro", image: "/Mobiles/Google-Pixel-9-Pro-3.png" },
+  { name: "Smartphone 1", image: "/Mobiles/OIP-removebg-preview.png" },
+  { name: "Smartphone 2", image: "/Mobiles/OIP__2_-removebg-preview.png" },
+  { name: "Smartphone 3", image: "/Mobiles/OIP (6)-fotor-bg-remover-2025120923527.png" },
+  { name: "Smartphone 4", image: "/Mobiles/WhatsApp_Image_2025-12-10_at_12.09.35_AM-removebg-preview.png" },
+];
+
+// Watches data using local PNG images
+const watches = [
+  { name: "Smartwatch 1", image: "/watches/smart-removebg-preview.png" },
+  { name: "Smartwatch 2", image: "/watches/Gemini_Generated-removebg-preview.png" },
+  { name: "Smartwatch 3", image: "/watches/Gemini_Generated_Image_lt52jlt52jlt52jl-removebg-preview.png" },
+  { name: "Smartwatch 4", image: "/watches/Gemini_Generated_Image_pa4a18pa4a18pa4a-removebg-preview.png" },
+  { name: "Smartwatch 5", image: "/watches/WhatsApp_Image_2025-12-10_at_12.20.20_AM-removebg-preview.png" },
+];
+
+// Tablets & Laptops data using PNG images
+const tabletsAndLaptops = [
+  { name: "Tablet 1", image: "/Tablets/OIP-removebg-preview (1).png" },
+  { name: "Tablet 2", image: "/Tablets/WhatsApp_Image_2025-12-10_at_12.24.28_AM-removebg-preview.png" },
+  { name: "Laptop 1", image: "/Laptops/OIP-removebg-preview.png" },
+  { name: "Laptop 2", image: "/Laptops/OIP__1_-removebg-preview.png" },
+  { name: "Laptop 3", image: "/Laptops/OIP__2_-removebg-preview (1).png" },
+];
+
+// Accessories data using local images
+const accessories = [
+  { name: "Accessory 1", image: "/Accessories/OIP.jfif" },
+  { name: "Accessory 2", image: "/Accessories/OIP (1).jfif" },
+  { name: "Accessory 3", image: "/Accessories/OIP(2).jfif" },
+];
+
+// Product categories with icons
+const categories = [
   {
-    name: "APPLE",
-    logo: "https://cdn.brandfetch.io/apple.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop"
+    id: "phones",
+    title: "Premium Smartphones",
+    subtitle: "Latest flagship devices",
+    icon: Smartphone,
+    items: mobilePhones,
+    gradient: "from-blue-500/20 to-purple-500/20"
   },
   {
-    name: "SAMSUNG",
-    logo: "https://cdn.brandfetch.io/samsung.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&h=400&fit=crop"
+    id: "watches",
+    title: "Luxury Smartwatches",
+    subtitle: "Wearable technology",
+    icon: Watch,
+    items: watches,
+    gradient: "from-emerald-500/20 to-teal-500/20"
   },
   {
-    name: "XIAOMI",
-    logo: "https://cdn.brandfetch.io/mi.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=400&h=400&fit=crop"
+    id: "tablets",
+    title: "Tablets & Laptops",
+    subtitle: "Powerful computing",
+    icon: Laptop,
+    items: tabletsAndLaptops,
+    gradient: "from-orange-500/20 to-red-500/20"
   },
   {
-    name: "HUAWEI",
-    logo: "https://cdn.brandfetch.io/huawei.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop"
-  },
-  {
-    name: "SONY",
-    logo: "https://cdn.brandfetch.io/sony.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&h=400&fit=crop"
-  },
-  {
-    name: "LENOVO",
-    logo: "https://cdn.brandfetch.io/lenovo.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1585060544812-6b45742d762f?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1617625802912-cde586faf331?w=400&h=400&fit=crop"
-  },
-  {
-    name: "ASUS",
-    logo: "https://cdn.brandfetch.io/asus.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&h=400&fit=crop"
-  },
-  {
-    name: "ACER",
-    logo: "https://cdn.brandfetch.io/acer.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1603921326210-6edd2d60ca68?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=400&h=400&fit=crop"
-  },
-  {
-    name: "ALCATEL",
-    logo: "https://logo.clearbit.com/alcatel-mobile.com",
-    phone: "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=400&h=400&fit=crop"
-  },
-  {
-    name: "AMAZON",
-    logo: "https://cdn.brandfetch.io/amazon.com/w/400/h/400",
-    phone: "https://images.unsplash.com/photo-1609779898731-d4ab5a61e887?w=400&h=600&fit=crop",
-    watch: "https://images.unsplash.com/photo-1544117519-31a4b719223d?w=400&h=400&fit=crop"
+    id: "accessories",
+    title: "Accessories",
+    subtitle: "Complete your setup",
+    icon: Headphones,
+    items: accessories,
+    gradient: "from-pink-500/20 to-rose-500/20"
   },
 ];
 
-// Duplicate for seamless loop
-const duplicatedBrands = [...brands, ...brands];
+// Enhanced Product Card Component
+const ProductCard = ({
+  item,
+  index
+}: {
+  item: { name: string; image: string };
+  index: number;
+}) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      className="product-card group cursor-pointer"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      whileHover={{ y: -10, transition: { duration: 0.3 } }}
+    >
+      <div className="relative h-full rounded-2xl overflow-hidden bg-gradient-to-br from-card to-card/50 border border-border/30 hover:border-primary/50 transition-all duration-500 group-hover:shadow-2xl group-hover:shadow-primary/10">
+        {/* Shimmer Effect on Hover */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-1000" />
+
+        {/* Image Container - Fixed size for consistency */}
+        <div className="relative w-full h-48 md:h-56 overflow-hidden p-4">
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent z-10" />
+          <img
+            src={item.image}
+            alt={item.name}
+            className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700"
+          />
+        </div>
+
+        {/* Glow Effect */}
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-primary/20 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      </div>
+    </motion.div>
+  );
+};
+
+// Category Section Component
+const CategorySection = ({
+  category,
+  refProp
+}: {
+  category: typeof categories[0];
+  refProp: React.RefObject<HTMLDivElement>;
+}) => (
+  <div ref={refProp} className="mb-20">
+    {/* Category Header */}
+    <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center gap-4">
+        <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${category.gradient} flex items-center justify-center border border-border/30`}>
+          <category.icon className="w-7 h-7 text-primary" />
+        </div>
+        <div>
+          <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground">
+            {category.title}
+          </h3>
+          <p className="text-muted-foreground text-sm">{category.subtitle}</p>
+        </div>
+      </div>
+      <motion.button
+        whileHover={{ x: 5 }}
+        className="hidden md:flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
+      >
+        View All <ChevronRight className="w-4 h-4" />
+      </motion.button>
+    </div>
+
+    {/* Products Grid */}
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+      {category.items.map((item, index) => (
+        <ProductCard key={index} item={item} index={index} />
+      ))}
+    </div>
+  </div>
+);
 
 export const BrandCarousel = () => {
-  const [isPaused, setIsPaused] = useState(false);
-  const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const phonesRef = useRef<HTMLDivElement>(null);
   const watchesRef = useRef<HTMLDivElement>(null);
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const tabletsRef = useRef<HTMLDivElement>(null);
+  const accessoriesRef = useRef<HTMLDivElement>(null);
+
+  const refs = [phonesRef, watchesRef, tabletsRef, accessoriesRef];
+
   useEffect(() => {
-    // GSAP Animation for carousel
-    if (carouselRef.current) {
-      gsap.fromTo(
-        carouselRef.current.querySelectorAll('.brand-logo-card'),
-        {
-          opacity: 0,
-          y: 50,
-          scale: 0.8
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: carouselRef.current,
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-          }
+    const ctx = gsap.context(() => {
+      refs.forEach((ref, i) => {
+        if (ref.current) {
+          gsap.fromTo(
+            ref.current.querySelectorAll('.product-card'),
+            { opacity: 0, y: 80, scale: 0.9 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.8,
+              stagger: 0.08,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: ref.current,
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          );
         }
-      );
-    }
+      });
+    }, sectionRef);
 
-    // GSAP Animation for mobile phones
-    if (phonesRef.current) {
-      gsap.fromTo(
-        phonesRef.current.querySelectorAll('.product-card'),
-        {
-          opacity: 0,
-          y: 100,
-          rotateX: -15
-        },
-        {
-          opacity: 1,
-          y: 0,
-          rotateX: 0,
-          duration: 1,
-          stagger: 0.15,
-          ease: "power4.out",
-          scrollTrigger: {
-            trigger: phonesRef.current,
-            start: "top 75%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-    }
-
-    // GSAP Animation for watches
-    if (watchesRef.current) {
-      gsap.fromTo(
-        watchesRef.current.querySelectorAll('.product-card'),
-        {
-          opacity: 0,
-          scale: 0.5,
-          rotation: -180
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          rotation: 0,
-          duration: 1.2,
-          stagger: 0.12,
-          ease: "elastic.out(1, 0.5)",
-          scrollTrigger: {
-            trigger: watchesRef.current,
-            start: "top 75%",
-            toggleActions: "play none none reverse"
-          }
-        }
-      );
-    }
-
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section className="py-16 border-y border-border/30 overflow-hidden bg-card/30">
-      <div className="container mx-auto px-6 mb-8">
-        <motion.p
+    <section
+      ref={sectionRef}
+      className="py-24 relative overflow-hidden"
+    >
+      {/* Background */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background" />
+        <div className="absolute top-1/3 left-0 w-1/2 h-1/2 bg-primary/5 rounded-full blur-[150px]" />
+        <div className="absolute bottom-1/3 right-0 w-1/2 h-1/2 bg-primary/5 rounded-full blur-[150px]" />
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium tracking-wider border border-primary/20 mb-6">
+            <Sparkles className="w-4 h-4" />
+            PRODUCT CATALOG
+            <Sparkles className="w-4 h-4" />
+          </div>
+
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">
+            <span className="text-foreground">Premium </span>
+            <span className="text-gradient">Electronics</span>
+          </h2>
+
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-body">
+            Explore our curated collection of cutting-edge technology products,
+            sourced from world-renowned manufacturers
+          </p>
+        </motion.div>
+
+        {/* Product Categories */}
+        {categories.map((category, index) => (
+          <CategorySection
+            key={category.id}
+            category={category}
+            refProp={refs[index]}
+          />
+        ))}
+
+        {/* Bottom CTA */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center text-muted-foreground text-sm tracking-widest uppercase"
+          className="text-center mt-8"
         >
-          Trusted by leading brands worldwide
-        </motion.p>
-      </div>
-
-      {/* Brand Logos Carousel */}
-      <div
-        ref={carouselRef}
-        className="relative mb-12"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        {/* Gradient Masks */}
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
-
-        {/* Scrolling Container */}
-        <motion.div
-          className="flex gap-12 items-center py-8"
-          animate={{ x: isPaused ? undefined : [0, -1920] }}
-          transition={{
-            x: {
-              duration: 40,
-              repeat: Infinity,
-              ease: "linear",
-            },
-          }}
-        >
-          {duplicatedBrands.map((brand, index) => (
-            <div
-              key={`${brand.name}-${index}`}
-              className="brand-logo-card flex-shrink-0 px-6 cursor-pointer"
-              onClick={() => setSelectedBrand(brand.name)}
-            >
-              <div className="w-32 h-20 rounded-xl flex items-center justify-center bg-gradient-to-br from-card to-secondary/30 border border-border/40 hover:border-primary/40 transition-all shadow-lg hover:shadow-xl p-3">
-                <img
-                  src={brand.logo}
-                  alt={`${brand.name} logo`}
-                  className="max-w-full max-h-full object-contain filter brightness-90 hover:brightness-110 transition-all"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                    e.currentTarget.parentElement!.innerHTML += `<span class="font-display font-bold text-lg text-foreground">${brand.name}</span>`;
-                  }}
-                />
-              </div>
-            </div>
-          ))}
+          <p className="text-muted-foreground mb-4">
+            Looking for specific products? Contact our team for custom orders.
+          </p>
+          <motion.a
+            href="#contact"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-primary-foreground font-semibold hover:shadow-lg hover:shadow-primary/30 transition-shadow"
+          >
+            Request Catalog
+            <ChevronRight className="w-5 h-5" />
+          </motion.a>
         </motion.div>
-      </div>
-
-      {/* Mobile Phones Showcase */}
-      <div ref={phonesRef} className="container mx-auto px-6 mb-16">
-        <h3 className="text-center text-2xl md:text-3xl font-display font-bold mb-8 text-foreground">
-          Latest Mobile Devices
-        </h3>
-
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-          {brands.map((brand, index) => (
-            <div
-              key={brand.name}
-              className="product-card group cursor-pointer"
-              onClick={() => setSelectedBrand(brand.name)}
-            >
-              <div className="relative bg-gradient-to-br from-card to-secondary/20 rounded-2xl p-4 border border-border/50 hover:border-primary/40 transition-all h-full flex flex-col items-center justify-center shadow-lg hover:shadow-2xl overflow-hidden">
-                <div className="w-full h-48 mb-4 rounded-xl overflow-hidden bg-secondary/20 flex items-center justify-center">
-                  <img
-                    src={brand.phone}
-                    alt={`${brand.name} mobile phone`}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=600&fit=crop";
-                    }}
-                  />
-                </div>
-
-                <div className="w-12 h-12 mb-2 rounded-lg overflow-hidden bg-white/90 p-1 flex items-center justify-center">
-                  <img
-                    src={brand.logo}
-                    alt={`${brand.name} logo`}
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </div>
-
-                <p className="font-display font-semibold text-sm text-center text-foreground group-hover:text-primary transition-colors">
-                  {brand.name}
-                </p>
-                <p className="font-body text-xs text-muted-foreground text-center mt-1">
-                  Mobile Series
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Smartwatches Showcase */}
-      <div ref={watchesRef} className="container mx-auto px-6">
-        <h3 className="text-center text-2xl md:text-3xl font-display font-bold mb-8 text-foreground">
-          Premium Smartwatches
-        </h3>
-
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-          {brands.map((brand, index) => (
-            <div
-              key={brand.name}
-              className="product-card group cursor-pointer"
-              onClick={() => setSelectedBrand(brand.name)}
-            >
-              <div className="relative bg-gradient-to-br from-primary/5 to-card rounded-2xl p-4 border border-border/50 hover:border-primary/40 transition-all h-full flex flex-col items-center justify-center shadow-lg hover:shadow-2xl overflow-hidden">
-                <div className="w-full h-48 mb-4 rounded-full overflow-hidden bg-secondary/20 flex items-center justify-center p-4">
-                  <img
-                    src={brand.watch}
-                    alt={`${brand.name} smartwatch`}
-                    className="w-full h-full object-cover rounded-full group-hover:rotate-12 group-hover:scale-110 transition-all duration-500"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop";
-                    }}
-                  />
-                </div>
-
-                <div className="w-12 h-12 mb-2 rounded-lg overflow-hidden bg-white/90 p-1 flex items-center justify-center">
-                  <img
-                    src={brand.logo}
-                    alt={`${brand.name} logo`}
-                    className="max-w-full max-h-full object-contain"
-                  />
-                </div>
-
-                <p className="font-display font-semibold text-sm text-center text-foreground group-hover:text-primary transition-colors">
-                  {brand.name}
-                </p>
-                <p className="font-body text-xs text-muted-foreground text-center mt-1">
-                  Watch Series
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );
